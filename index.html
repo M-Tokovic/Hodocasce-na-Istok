@@ -809,8 +809,8 @@ const misli2026 = {
 				"21": "- Да ли још увек памтите доба комунизма…?<br>- Ма шта ме питате, они су и сад међу нама…",
 				"22": "Вежите се полећемо, а због сујете лајковати нећемо.<br>Вежите се слећемо, а због зависти лајковати нећемо.",
                 "24": "24 године, са свега 24 минута и 24 секунде паузе у току 24 сата…",
-				"27": "Ходочашће на Исток - аутор", // Čist tekst spreman za kucanje, link se dodaje naknadno dole
-				"29": "Јовашевић Александар – Саша<br>29. 11. 1969.",
+				"26": "Јовашевић Александар – Саша<br>26. 11. 1969.",
+				"27": "Ходочашће на Исток - аутор", // Čist tekst spreman za kucanje, link se dodaje naknadno dole	
 				"30": "Било је дно дна када су се појавили мушкарци који после употребе тоалета не перу руке, али у скорије време примећене су и жене поменутих манира."
             },
 			"12": {
@@ -831,7 +831,7 @@ const misli2026 = {
 				"6": { "8": { "aktivno": true, "video": "v3.mp4", "klik": 86 } },
             "9": { "28": { "aktivno": true, "video": "v2.mp4", "klik": 289 } },
             "10": { "7": { "aktivno": true, "video": "v.mp4", "klik": 710 } },
-			"11": { "29": { "aktivno": true, "video": "v4.mp4", "klik": 2911 } }
+			"11": { "26": { "aktivno": true, "video": "v4.mp4", "klik": 2611 } }
             },
 			// --- OVDE UPISUJETE NAJAVE ZA LEVI SVITAK ZA 2026. GODINU ---
 "најаве": {
@@ -897,7 +897,7 @@ function idi(n) {
     if(n==710) { window.open("v.mp4", '_blank'); return; }
     if(n==289) { window.open("v2.mp4", '_blank'); return; }
 	if(n==86) { window.open("v3.mp4", '_blank'); return; }
-	if(n==2911) { window.open("v4.mp4", '_blank'); return; }
+	if(n==2611) { window.open("v4.mp4", '_blank'); return; }
 
     if(l[n]) {
         window.open(l[n], '_blank');
@@ -1104,7 +1104,7 @@ if(stariYTStrim) stariYTStrim.remove();
             } else if (trenutniSpecijalan["video"] === "v3.mp4") {
                 miniVideo.onclick = function() { idi(86); }; // Pokreće v3.mp4 na klik za 08.06.
 			} else if (trenutniSpecijalan["video"] === "v4.mp4") {
-                miniVideo.onclick = function() { idi(2911); }; // Pokreće v4.mp4 na klik za 29.11.
+                miniVideo.onclick = function() { idi(2611); }; // Pokreće v4.mp4 na klik za 26.11.
             }            
             miniVideo.load();
         }
