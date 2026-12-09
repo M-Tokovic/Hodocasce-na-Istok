@@ -1296,10 +1296,27 @@ function listaj() {
 }
 
 setInterval(listaj, 3000);
-setInterval(() => { 
-    if(document.getElementById('sat-prikaz')) {
-        document.getElementById('sat-prikaz').innerText = new Date().toLocaleTimeString('sr-RS'); 
+let poslednjeStanjeSpec = null;
+
+setInterval(() => {
+    const sada = new Date();
+    if (document.getElementById('sat-prikaz')) {
+        document.getElementById('sat-prikaz').innerText = sada.toLocaleTimeString('sr-RS');
     }
+
+    const g = sada.getFullYear();
+    const mes = sada.getMonth() + 1;
+    const d = sada.getDate();
+    const vreme = sada.getHours() + sada.getMinutes() / 60;
+
+    const je95 = (mes === 5 && d === 9 && vreme >= 8 && vreme < 12);
+    const je1012 = (g === 2026 && mes === 12 && d === 10 && vreme >= 8 && vreme < 20);
+    const aktivnoSpecijalno = (je95 || je1012);
+
+    if (poslednjeStanjeSpec !== null && poslednjeStanjeSpec !== aktivnoSpecijalno) {
+        postaviSve();
+    }
+    poslednjeStanjeSpec = aktivnoSpecijalno;
 }, 1000);
 
 // Ambijentalni zvuk na prvi klik miša
@@ -1420,6 +1437,15 @@ if (doParade2026) {
     el.innerHTML = "9. мај<br>9:00<br>ПАРАДА ПОБЕДЕ<br>Уживо";
 } else {
     let tekst = "Рефлексија <br>365 (366) <br>Резоновање";
+
+    const jeDoDesetogDecembra2026 =
+        (godina === 2026 && m === 12) &&
+        ((dan >= 7 && dan <= 9) || (dan === 10 && vreme < 8.0));
+
+    if (jeDoDesetogDecembra2026) {
+        tekst = "10. децембар<br>10:00<br>В. В. Путин<br>одговара на питања<br>Уживо";
+    }
+
         
                 // 17.11. MARKOV ROĐENDAN - AKTIVACIJA BROJAČA I TEKSTA
 if (m === 11 && dan === 17) {
