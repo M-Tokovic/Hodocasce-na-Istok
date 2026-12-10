@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-    <url>
-        <loc>https://m-tokovic.github.io/Hodocasce-na-Istok/</loc>
-        <lastmod>2026-06-07</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>1.0</priority>
-    </url>
+<urlset xmlns="https://m-tokovic.github.io/Hodocasce-na-Istok/">
+  <url>
+    <loc>https://tvojsajt.rs/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+  </url>
 </urlset>
