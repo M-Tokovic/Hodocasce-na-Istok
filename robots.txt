@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://m-tokovic.github.io/Hodocasce-na-Istok/
