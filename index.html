@@ -962,7 +962,7 @@ let jeSpecijalanDan = false;
 let trenutniSpecijalan = null;
 
 const je95 = (m == 5 && dan == 9 && trenutnoVreme >= 8 && trenutnoVreme < 12);
-const je1012 = (godina == 2026 && m == 12 && dan == 10 && trenutnoVreme >= 8 && trenutnoVreme < 20);
+const je1012 = (godina == 2026 && m == 12 && dan == 10 && trenutnoVreme >= 8 && trenutnoVreme < 14.5);
 
 if (misli2026[godina] && misli2026[godina]["специјални"] && misli2026[godina]["специјални"][m] && misli2026[godina]["специјални"][m][dan]) {
     trenutniSpecijalan = misli2026[godina]["специјални"][m][dan];
@@ -1032,7 +1032,7 @@ if (jeSpecijalanDan && !(m === 11 && dan === 17)) {
 
    // ГОРЊА ТВ ТРАКА СЕ НЕ САКРИВА — ОНА ОСТАЈЕ ДА РАДИ НА ВРХУ ЕКРАНА
 
-        // 2. Специјални режим за 9. мај (08-12h) и 10.12.2026. (08-20h) — пренос уживо
+        // 2. Специјални режим за 9. мај (08-12h) и 10.12.2026. (08-14:30h) — пренос уживо
 if ((m == 5 && dan == 9 && je95) || (godina == 2026 && m == 12 && dan == 10 && je1012)) {
     if (videoZona) videoZona.style.display = "none";
 
@@ -1310,7 +1310,7 @@ setInterval(() => {
     const vreme = sada.getHours() + sada.getMinutes() / 60;
 
     const je95 = (mes === 5 && d === 9 && vreme >= 8 && vreme < 12);
-    const je1012 = (g === 2026 && mes === 12 && d === 10 && vreme >= 8 && vreme < 20);
+    const je1012 = (g === 2026 && mes === 12 && d === 10 && vreme >= 8 && vreme < 14.5);
     const aktivnoSpecijalno = (je95 || je1012);
 
     if (poslednjeStanjeSpec !== null && poslednjeStanjeSpec !== aktivnoSpecijalno) {
