@@ -502,6 +502,85 @@ background-repeat: no-repeat;
     transform: scale(1.1);
     color: #ff0000 !important;
 }
+/* === ПРИВРЕМЕНИ ЦРНО-БЕЛИ / ТАМНО-СИВИ РЕЖИМ ЗА 13, 14. И 15. ДЕЦЕМБАР 2026. === */
+html.dan-zalosti-13-15,
+html.dan-zalosti-13-15 body {
+  background-color: #141414 !important;
+  color: #b8b8b8 !important;
+}
+
+html.dan-zalosti-13-15 .mrak {
+  background: rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Наслови и текстови у меким нијансама сиве */
+html.dan-zalosti-13-15 h1,
+html.dan-zalosti-13-15 h2,
+html.dan-zalosti-13-15 #sat-prikaz,
+html.dan-zalosti-13-15 #datum-prikaz,
+html.dan-zalosti-13-15 .zlatni-putokaz-tekst {
+  color: #c2c2c2 !important;
+  text-shadow: 2px 2px 6px #000000 !important;
+}
+
+/* Пергаменти и свици у тамно-сивом „пергамент“ тону */
+html.dan-zalosti-13-15 .hartija,
+html.dan-zalosti-13-15 .svitak-sadrzaj,
+html.dan-zalosti-13-15 .svitak-sadrzaj-najava,
+html.dan-zalosti-13-15 .komentari-prozor {
+  background-color: #262626 !important;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.45) 100%) !important;
+  box-shadow: inset 0 0 60px #0d0d0d, 0 12px 30px rgba(0, 0, 0, 0.85) !important;
+  border-color: #444444 !important;
+  color: #bdbdbd !important;
+}
+
+html.dan-zalosti-13-15 #tekst-misli,
+html.dan-zalosti-13-15 #tekst-misli.aktiviran-link-papir:hover,
+html.dan-zalosti-13-15 .pulsirajuci-tekst,
+html.dan-zalosti-13-15 .lista-veza a,
+html.dan-zalosti-13-15 .lista-veza li:hover a,
+html.dan-zalosti-13-15 .komentari-naslov,
+html.dan-zalosti-13-15 .komentari-tekst,
+html.dan-zalosti-13-15 .komentari-mejl-link,
+html.dan-zalosti-13-15 .dugme-zatvori,
+html.dan-zalosti-13-15 .komentari-dugme-zatvori {
+  color: #c8c8c8 !important;
+  border-color: #555555 !important;
+}
+
+html.dan-zalosti-13-15 .cilim-valjak-vrh,
+html.dan-zalosti-13-15 .cilim-valjak-dno,
+html.dan-zalosti-13-15 #dugme-otvori-svitak {
+  background: #222222 !important;
+  color: #b5b5b5 !important;
+}
+
+/* ТВ траке и иконице у сиво-црној гами */
+html.dan-zalosti-13-15 .tv-traka,
+html.dan-zalosti-13-15 .tv-traka-donja,
+html.dan-zalosti-13-15 .tv-traka-srednja-nova {
+  background: rgba(15, 15, 15, 0.95) !important;
+  color: #c4c4c4 !important;
+  border-color: #3a3a3a !important;
+}
+
+html.dan-zalosti-13-15 .slova-3d-izlazak {
+  color: #cccccc !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95) !important;
+}
+
+/* Црно-беле и благо затамњене слике, књига, заставице и дугмад */
+html.dan-zalosti-13-15 img,
+html.dan-zalosti-13-15 video,
+html.dan-zalosti-13-15 iframe,
+html.dan-zalosti-13-15 .lopta-lice,
+html.dan-zalosti-13-15 .zastave,
+html.dan-zalosti-13-15 .ikona-baza,
+html.dan-zalosti-13-15 #knjiga-zona {
+  filter: grayscale(100%) brightness(78%) contrast(105%) !important;
+}
+
 		</style>
 </head>
 <body>
@@ -818,7 +897,9 @@ const misli2026 = {
 				"6": "Људски организам није баждарен да свари оволико информација, па макар уз претпоставку да су оне корисне, едукативне и позитивне, што често није случај...",
 				"9": "Он је нерадник, али воли да глуми, успут сретне и радохоличаре...<br>Већина људи су глумци.",
 				"12": "Неки нису смели да му поставе многа питања, као и он некима, јер страх је страшан само из ваше перцепције.",
-				"13": "Није страшно кад је чељаде љуто, него кад је и лудо.",
+				"13": "12. децембар 2026. године<br>„Прва искра“ – Барич",
+				"14": "12. децембар 2026. године<br>„Прва искра“ – Барич",
+				"15": "12. децембар 2026. године<br>„Прва искра“ – Барич",
 				"18": "Чачани као да су опрљени у Запорожју.",
 				"19": "Која вам је, лична, емоција најнепријатнија?",
 				"20": "Кад бисте могли да бирате, а не можете у овом тренутку, шта бисте (ускоро) изабрали?",
@@ -942,6 +1023,10 @@ function postaviSve() {
     const sati = d.getHours();
     const minuti = d.getMinutes();
     const trenutnoVreme = sati + minuti / 60;
+	
+	// Аутоматски режим за 13, 14. и 15. децембар 2026; ван тих дана се гаси сам
+const jeZalost13do15Dec2026 = (godina === 2026 && m === 12 && (dan === 13 || dan === 14 || dan === 15));
+document.documentElement.classList.toggle('dan-zalosti-13-15', jeZalost13do15Dec2026);
 	
 	// --- UBAČENE TRI LINIJE ZA ŽIVI BROJAČ ---
     window.trenutniDanZaSvitak = dan;
@@ -1326,26 +1411,40 @@ function listaj() {
 
 setInterval(listaj, 3000);
 let poslednjeStanjeSpec = null;
+let poslednjiDan = null;
 
 setInterval(() => {
-    const sada = new Date();
-    if (document.getElementById('sat-prikaz')) {
-        document.getElementById('sat-prikaz').innerText = sada.toLocaleTimeString('sr-RS');
+  const sada = new Date();
+  if (document.getElementById('sat-prikaz')) {
+    document.getElementById('sat-prikaz').innerText = sada.toLocaleTimeString('sr-RS');
+  }
+
+  const g = sada.getFullYear();
+  const mes = sada.getMonth() + 1;
+  const d = sada.getDate();
+
+  // Тамни режим за 13, 14. и 15. децембар 2026; у поноћ 16.12. гаси се сам
+  const jeZalostUzivo = (g === 2026 && mes === 12 && (d === 13 || d === 14 || d === 15));
+  document.documentElement.classList.toggle('dan-zalosti-13-15', jeZalostUzivo);
+
+  // ОВО ЈЕ ТАЈ ДЕО НА ПРЕЛАЗУ ДАНА (У ПОНОЋ):
+  if (poslednjiDan !== null && poslednjiDan !== d) {
+    postaviSve();
+    if (typeof azurirajNajavu === 'function') {
+      azurirajNajavu();
     }
+  }
+  poslednjiDan = d;
 
-    const g = sada.getFullYear();
-    const mes = sada.getMonth() + 1;
-    const d = sada.getDate();
-    const vreme = sada.getHours() + sada.getMinutes() / 60;
+  const vreme = sada.getHours() + sada.getMinutes() / 60;
+  const je95 = (mes === 5 && d === 9 && vreme >= 8 && vreme < 12);
+  const je1012 = (g === 2026 && mes === 12 && d === 10 && vreme >= 8 && vreme < 14.5);
+  const aktivnoSpecijalno = (je95 || je1012);
 
-    const je95 = (mes === 5 && d === 9 && vreme >= 8 && vreme < 12);
-    const je1012 = (g === 2026 && mes === 12 && d === 10 && vreme >= 8 && vreme < 14.5);
-    const aktivnoSpecijalno = (je95 || je1012);
-
-    if (poslednjeStanjeSpec !== null && poslednjeStanjeSpec !== aktivnoSpecijalno) {
-        postaviSve();
-    }
-    poslednjeStanjeSpec = aktivnoSpecijalno;
+  if (poslednjeStanjeSpec !== null && poslednjeStanjeSpec !== aktivnoSpecijalno) {
+    postaviSve();
+  }
+  poslednjeStanjeSpec = aktivnoSpecijalno;
 }, 1000);
 
 // Ambijentalni zvuk na prvi klik miša
@@ -1471,10 +1570,14 @@ if (doParade2026) {
         (godina === 2026 && m === 12) &&
         ((dan >= 7 && dan <= 9) || (dan === 10 && vreme < 8.0));
 
+    const jeDaniZalosti1315 =
+        (godina === 2026 && m === 12 && (dan === 13 || dan === 14 || dan === 15));
+
     if (jeDoDesetogDecembra2026) {
         tekst = "10. децембар<br>10:00<br>В. В. Путин<br>одговара на питања<br>Уживо";
+    } else if (jeDaniZalosti1315) {
+        tekst = "13–15. децембар<br>Дани жалости";
     }
-
         
                 // 17.11. MARKOV ROĐENDAN - AKTIVACIJA BROJAČA I TEKSTA
 if (m === 11 && dan === 17) {
