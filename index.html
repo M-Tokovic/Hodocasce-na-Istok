@@ -486,22 +486,6 @@ background-repeat: no-repeat;
     color: #4a2c0f;
 }
 
-/* НОВО ЗЛАТНО ДУГМЕ НА ВРХУ */
-.zlatни-putokaz-komentari {
-    font-size: 14px; 
-    color: #ccff00 !important;
-    font-weight: bold; 
-    text-shadow: 2px 2px 5px #000; 
-    cursor: pointer; 
-    transition: transform 0.2s ease-in-out, color 0.2s ease-in-out; 
-    transform-origin: left center; 
-    display: inline-block;
-}
-
-.zlatни-putokaz-komentari:hover {
-    transform: scale(1.1);
-    color: #ff0000 !important;
-}
 /* === ПРИВРЕМЕНИ ЦРНО-БЕЛИ / ТАМНО-СИВИ РЕЖИМ ЗА 13, 14. И 15. ДЕЦЕМБАР 2026. === */
 html.dan-zalosti-13-15,
 html.dan-zalosti-13-15 body {
@@ -592,7 +576,6 @@ html.dan-zalosti-13-15 #knjiga-zona {
         <div id="tekst-najave" class="pulsirajuci-tekst" style="color: red; font-weight: bold; line-height: 1.2; font-size: 22px;"></div>
 <!-- DODAJEMO OVAJ RED ISPOD ZA ROĐENDANSKI SAT -->
 <div id="rodjendanski-sat" style="color: #4a2c0f; font-size: 16px; font-weight: bold; margin-top: 10px; font-family: 'Times New Roman', serif;"></div>
-        </div>
     </div>
     <div class="cilim-valjak-dno"></div>
 </div>
@@ -972,6 +955,30 @@ const misli2026 = {
                 "14": "- Како си?-<br>Уобичајено, као сваки психопата...",
                 "21": "Неки људи трају, иако заостају у развоју.",
                 "28": "Неки људи су плаћени за других блаћење, уз сопствено млаћење."
+            },
+            "4": {
+                "4": "Боље „фанатични” Чика Владе, него „напумпани” Вероучитељи Н(ајн)ов(иј)и!",
+                "7": "Нисам ти ја патријарх Павле...",
+                "11": "Боље културан психопата, него некултуран богомољац!",
+                "14": "Неко добије жестоку епитимију због пожудног осмеха, други ни огреботину због оружаног пуцња, док трећи дегустирајући јастоге саветују Исусову молитву.",
+                "16": "Боље нерадник, него неверник!",
+                "18": "Боље културни атеиста, него неотесани верник!",
+                "24": "Ретко, ређе...<br>Појачај!",
+                "25": "Шта мене брига за мене кад и тебе није брига за мене, а и све њих није брига што ни тебе ни мене није брига за мене; а и ти и ја смо, као и сви остали, безбрижни.",
+                "30": "- Хоћеш ли да ти дам...?<br>- !?<br>- Нулту негативну..."
+            },
+            "5": {
+                "2": "Озлоглашени Исусовац се постидео оглашеног Исисовца.",
+                "3": "Сви траже решење…<br>Некоме западне печење, некоме поштење, а некоме само теглење…",
+                "4": "Многима ништа није потаман. Сандук ће им бити кнап.",
+                "6": "Ех животе, несхватљива активности!",
+                "8": "У Марковици мајка родила Марка на Марковдан, па је макањем Марка макар малко макнула зрно мака са срца.",
+                "9": "Много зла нашем народу су нанели артемијевци, никодимовци, акакијевци и сличне „цркве”!",
+                "12": "Није страшно кад је чељаде љуто, него кад је и лудо.",
+                "16": "- Јеси чудна…<br>- Али нисам чудотворна.",
+                "23": "Раније си тачно знао ко прича сам са собом. Сад не знаш да ли прича на телефон или пак сам са собом.",
+                "24": "Напада киша, напада снег - напада ђаво...",
+                "30": "Мрзеће вас чак и они који су вас највише волели — понекад с разлогом, понекад без њега."
             }
         },
         "специјални": {},
@@ -1274,9 +1281,10 @@ if(stariYTStrim) stariYTStrim.remove();
             miniVideo.style.objectFit = "";
         }
 
-        if (glavnaZona) glavnaZona.style.display = "block";
-        if (donjaSekcija) donjaSekcija.style.display = "flex";
-        if (donjaTraka) donjaTraka.style.display = "block";
+              if (glavnaZona) glavnaZona.style.display = "block";
+      if (donjaSekcija) donjaSekcija.style.display = "flex";
+      if (donjaTraka) donjaTraka.style.display = "block";
+      if (typeof spustiSvitak === "function") spustiSvitak();
     }
 
     // Pokretanje kucanja teksta i aktivacija linka za Trojice
@@ -1477,7 +1485,7 @@ function spustiSvitak() {
     const minuti = d.getMinutes();
     const trenutnoVreme = sati + minuti / 60;
 
-    const je95 = (godina == 2026 && m == 5 && dan == 9 && trenutnoVreme >= 8 && trenutnoVreme < 12);
+const je95 = (m == 5 && dan == 9 && trenutnoVreme >= 8 && trenutnoVreme < 12);
 let jeSpecijalan = je95;
     if (misli2026[godina] && misli2026[godina]["специјални"] && misli2026[godina]["специјални"][m] && misli2026[godina]["специјални"][m][dan]) {
         jeSpecijalan = je95 || misli2026[godina]["специјални"][m][dan]["aktivno"];
@@ -1541,7 +1549,7 @@ function azurirajNajavu() {
     const vreme = sati + minuti / 60;
 
     // Svi vaši originalni uslovi za specijalne dane ostaju netaknuti
-    const je95 = (godina == 2026 && m == 5 && dan == 9 && vreme >= 8 && vreme < 12);
+const je95 = (m == 5 && dan == 9 && vreme >= 8 && vreme < 12);
     let jeSpecijalan = je95;
     if (misli2026[godina] && misli2026[godina]["специјални"] && misli2026[godina]["специјални"][m] && misli2026[godina]["специјални"][m][dan]) {
         jeSpecijalan = je95 || misli2026[godina]["специјални"][m][dan]["aktivno"];
